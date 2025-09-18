@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaShelf - Explore Movies & Series</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>MediaShelf</h1>
+                <p class="subtitle">Explore a Universe of Film and save your favorites</p>
+            </div>
+            <button id="theme-toggle" aria-label="Toggle theme">
+                <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                    <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.106a.75.75 0 010 1.06l-1.591 1.59a.75.75 0 11-1.06-1.06l1.59-1.591a.75.75 0 011.06 0zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.803 17.803a.75.75 0 01-1.06 0l-1.59-1.591a.75.75 0 111.06-1.06l1.591 1.59a.75.75 0 010 1.06zM12 21a.75.75 0 01-.75-.75v-2.25a.75.75 0 011.5 0V20.25a.75.75 0 01-.75-.75zM6.106 18.894a.75.75 0 010-1.06l1.591-1.59a.75.75 0 111.06 1.06l-1.59 1.591a.75.75 0 01-1.06 0zM3.75 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H4.5a.75.75 0 01-.75-.75zM6.197 7.197a.75.75 0 011.06 0l1.59 1.591a.75.75 0 11-1.06 1.06L6.197 8.257a.75.75 0 010-1.06z" />
+                </svg>
+                <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                    <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 004.463-.948.75.75 0 01.981.634l.001.002A10.5 10.5 0 119.528 1.718z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="search-controls" aria-labelledby="search-heading">
+            <h2 id="search-heading" class="visually-hidden">Search and Filter Controls</h2>
+            <form id="search-form">
+                <div class="form-group">
+                    <label for="search-input" class="visually-hidden">Search by title</label>
+                    <input type="text" id="search-input" placeholder="Search for a movie, series..." required>
+                </div>
+                <div class="form-group">
+                    <label for="year-input" class="visually-hidden">Filter by year</label>
+                    <input type="text" id="year-input" placeholder="Year">
+                </div>
+                <div class="form-group">
+                    <label for="type-select" class="visually-hidden">Filter by type</label>
+                    <select id="type-select">
+                        <option value="">All Types</option>
+                        <option value="movie">Movie</option>
+                        <option value="series">Series</option>
+                        <option value="episode">Episode</option>
+                    </select>
+                </div>
+                <button type="submit">Search</button>
+            </form>
+            <button id="show-favorites-btn">Show Favorites ❤️</button>
+        </section>
+
+        <section id="results-section" aria-live="polite">
+            <div id="loader" class="hidden"></div>
+            <div id="error-message" role="status"></div>
+            <div id="results-grid"></div>
+        </section>
+        
+        <nav id="pagination" class="hidden" aria-label="Search results pagination"></nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Powered by the <a href="http://www.omdbapi.com/" target="_blank" rel="noopener noreferrer">OMDB API</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
